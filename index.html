@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnos · Lo de Pipo Barbería</title>
+<meta name="description" content="Sacá tu turno en Lo de Pipo Barbería, Alta Gracia.">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d0c0b;color:#fff5e5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center}
+  main{padding:32px 24px;max-width:360px}
+  h1{font-size:26px;margin:0 0 6px}
+  p{color:#bdb4a5;margin:0 0 22px}
+  a.cta{display:block;background:linear-gradient(135deg,#f3d08a,#d8a34a 55%,#a8782c);color:#1a1206;font-weight:800;text-decoration:none;padding:16px;border-radius:16px;letter-spacing:.5px}
+  .ayuda{margin-top:26px;font-size:14px;color:#bdb4a5;border:1px solid #26221d;border-radius:14px;padding:14px;display:none}
+  .ayuda b{color:#f3d08a}
+</style>
+</head>
+<body>
+<main>
+  <h1>✂️ Lo de Pipo</h1>
+  <p>Abriendo los turnos…</p>
+  <a class="cta" id="ir" href="#">SACÁ TU TURNO</a>
+  <div class="ayuda" id="ayuda">¿No se abre? Tocá los <b>tres puntitos ⋯</b> arriba a la derecha y elegí <b>Abrir en el navegador</b>.</div>
+</main>
+<script>
+{
+  const APP = 'https://script.google.com/macros/s/AKfycbwVjhGBhVCQmJng-5i2YlXT3AuMG292c9O46kCtAxfQoeAoCgEVd48xAssJJbtw5Q4nog/exec';
+  const ua = navigator.userAgent || '';
+  const enApp = /Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  const android = /Android/i.test(ua);
+  const ir = document.getElementById('ir');
+  ir.href = APP;
+  if (!enApp) {
+    location.replace(APP);
+  } else {
+    document.getElementById('ayuda').style.display = 'block';
+    if (android) {
+      // Abre Chrome directo; si no está, sigue en la página.
+      const intent = 'intent://' + APP.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(APP) + ';end';
+      ir.href = intent;
+      location.href = intent;
+    } else {
+      // iPhone: pide a Instagram que lo abra en Safari.
+      location.href = 'instagram://extbrowser/?url=' + encodeURIComponent(APP);
+    }
+  }
+}
+</script>
+</body>
+</html>
